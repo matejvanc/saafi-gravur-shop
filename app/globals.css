@@ -3497,7 +3497,8 @@ body::before {
   border: 1px solid rgba(201, 173, 116, 0.55);
   border-radius: 8px;
   box-shadow: 0 22px 60px rgba(24, 51, 35, 0.18);
-  min-height: clamp(520px, 68vh, 700px);
+  height: clamp(520px, 68vh, 700px);
+  min-height: 0;
   overflow: hidden;
   position: relative;
 }
@@ -3513,6 +3514,7 @@ body::before {
 .home-hero-copy {
   max-width: 590px;
   z-index: 1;
+  width: min(590px, 100%);
 }
 
 .home-hero-copy .section-kicker {
@@ -3630,11 +3632,12 @@ body::before {
   .home-hero {
     background-position: center, 68% center;
     background-size: auto, auto 100%;
-    min-height: 560px;
+    height: 560px;
   }
 
   .home-hero-copy {
     max-width: min(80%, 550px);
+    width: min(80%, 550px);
   }
 }
 
@@ -3650,11 +3653,12 @@ body::before {
       var(--hero-image);
     background-position: center, center 35%;
     background-size: auto, auto 76%;
-    min-height: 650px;
+    height: 650px;
     padding: 1.5rem;
   }
 
   .home-hero-copy {
     max-width: 100%;
+    width: 100%;
   }
 }
