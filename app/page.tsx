@@ -14,6 +14,7 @@ import { accountCopy } from "./account-copy";
 import { loadAccountAuthClient } from "./account-auth";
 import { detailedLegalCopy } from "./legal-copy";
 import { detailedCookieCopy } from "./cookie-copy";
+import { informationCopy } from "./information-copy";
 
 const TEXT_LIMIT = 12;
 const GIFT_WRAP_PRICE = 1;
@@ -760,14 +761,6 @@ const homeCopy = {
     galleryLabel: "Anteprima prodotti",
   },
 };
-
-const brandStoryCopy = {
-  de: { title: "Über Saafi Gravur", body: "Saafi Gravur gestaltet personalisierte Geschenke mit individueller Gravur. Wähle ein Produkt, ergänze deinen Wunschtext und passe die Ausführung an – für festliche Anlässe und persönliche Momente im Alltag." },
-  en: { title: "About Saafi Gravur", body: "Saafi Gravur creates personalised gifts with individual engraving. Choose a product, add your message and select a finish for festive occasions and thoughtful everyday moments." },
-  cs: { title: "O Saafi Gravur", body: "Saafi Gravur připravuje personalizované dárky s vlastním gravírováním. Vyber si produkt, doplň text a zvol provedení – pro sváteční příležitosti i osobní radost v každodenním životě." },
-  fr: { title: "À propos de Saafi Gravur", body: "Saafi Gravur crée des cadeaux personnalisés avec une gravure individuelle. Choisissez un produit, ajoutez votre texte et sélectionnez la finition pour les fêtes et les attentions du quotidien." },
-  it: { title: "Chi è Saafi Gravur", body: "Saafi Gravur realizza regali personalizzati con incisioni individuali. Scegli un prodotto, aggiungi il tuo testo e seleziona la finitura per le feste e per i momenti speciali di ogni giorno." },
-} satisfies Record<LanguageCode, { title: string; body: string }>;
 
 const flowCopy = {
   de: {
@@ -1932,7 +1925,7 @@ const baubleOptionLabels = {
   it: { variant: "Modello", material: "Materiale", glass: "Vetro", wood: "Legno", color: "Colore", surface: "Finitura" },
 } satisfies Record<LanguageCode, { variant: string; material: string; glass: string; wood: string; color: string; surface: string }>;
 
-type PageView = "home" | "products" | "product" | "cart" | "checkout" | "terms";
+type PageView = "home" | "products" | "product" | "cart" | "checkout" | "terms" | "about" | "contact";
 type LegalPage = "agb" | "datenschutz" | "cookies" | "impressum";
 type SwissShippingMethod = "economy" | "priority" | "pickup";
 type SwissPostLocation = {
@@ -1975,6 +1968,9 @@ function parseRoute(pathname: string): RouteState {
   if (firstSegment === "produkty") {
     return { view: "products" };
   }
+
+  if (firstSegment === "o-saafi-gravur") return { view: "about" };
+  if (firstSegment === "kontakt") return { view: "contact" };
 
   if (["agb", "datenschutz", "cookies", "impressum"].includes(firstSegment ?? "")) {
     return { view: "terms", legalPage: firstSegment as LegalPage };
@@ -2159,6 +2155,7 @@ export default function Home({ initialPath = "/" }: HomeProps = {}) {
   const t = ui[language];
   const account = accountCopy[language];
   const home = homeCopy[language];
+  const info = informationCopy[language];
   const holidayMessage = {
     de: "Mit Liebe graviert · Das persönlichste Geschenk unter dem Weihnachtsbaum",
     en: "Engraved with care · A personal gift for under the Christmas tree",
@@ -2282,11 +2279,17 @@ export default function Home({ initialPath = "/" }: HomeProps = {}) {
           ? `${t.assortmentTitle} | ${BRAND_NAME}`
         : currentView === "cart"
           ? `${t.cartTitle} | ${BRAND_NAME}`
+        : currentView === "about"
+          ? `${info.about.title} | ${BRAND_NAME}`
+          : currentView === "contact"
+            ? `${info.contact.title} | ${BRAND_NAME}`
           : currentView === "terms"
             ? `${legalTitle} | ${BRAND_NAME}`
             : t.pageTitle;
   }, [
     currentView,
+    info.about.title,
+    info.contact.title,
     legalPage,
     language,
     selectedProductCopy.name,
@@ -2554,6 +2557,14 @@ export default function Home({ initialPath = "/" }: HomeProps = {}) {
     scrollToPageTop();
   }
 
+  function navigateInformation(page: "about" | "contact") {
+    closeLanguageMenu();
+    setCurrentView(page);
+    setShowCartChoice(false);
+    window.history.pushState(null, "", page === "about" ? "/o-saafi-gravur" : "/kontakt");
+    scrollToPageTop();
+  }
+
   function navigateCart(sectionId?: string) {
     closeLanguageMenu();
     setCurrentView("cart");
@@ -2711,19 +2722,19 @@ export default function Home({ initialPath = "/" }: HomeProps = {}) {
             {headerNavigation[language].products}
           </Link>
           <Link
-            href="/#about"
+            href="/o-saafi-gravur"
             onClick={(event) => {
               event.preventDefault();
-              navigateHome("about");
+              navigateInformation("about");
             }}
           >
             {headerNavigation[language].about}
           </Link>
           <Link
-            href="/#kontakt"
+            href="/kontakt"
             onClick={(event) => {
               event.preventDefault();
-              navigateHome("kontakt");
+              navigateInformation("contact");
             }}
           >
             {headerNavigation[language].contact}
@@ -2954,10 +2965,58 @@ export default function Home({ initialPath = "/" }: HomeProps = {}) {
                 );
               })}
             </section>
-            <section className="about-section" id="about" aria-labelledby="about-title">
-              <p className="section-kicker">Saafi Gravur</p>
-              <h2 id="about-title">{brandStoryCopy[language].title}</h2>
-              <p>{brandStoryCopy[language].body}</p>
+          </>
+        )}
+
+        {currentView === "about" && (
+          <>
+            <div className="page-toolbar">
+              <Link href="/" onClick={(event) => { event.preventDefault(); navigateHome(); }}>
+                {info.backHome}
+              </Link>
+              <button type="button" onClick={() => navigateProducts()}>{info.products}</button>
+            </div>
+            <section className="information-page" aria-labelledby="information-page-title">
+              <div className="section-heading cart-page-heading">
+                <div>
+                  <p className="section-kicker">{info.about.kicker}</p>
+                  <h1 id="information-page-title">{info.about.title}</h1>
+                </div>
+              </div>
+              <p className="information-page-lead">{info.about.lead}</p>
+              <div className="information-cards">
+                {info.about.sections.map((section) => (
+                  <article key={section.title}>
+                    <h2>{section.title}</h2>
+                    <p>{section.body}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </>
+        )}
+
+        {currentView === "contact" && (
+          <>
+            <div className="page-toolbar">
+              <Link href="/" onClick={(event) => { event.preventDefault(); navigateHome(); }}>
+                {info.backHome}
+              </Link>
+              <button type="button" onClick={() => navigateProducts()}>{info.products}</button>
+            </div>
+            <section className="information-page contact-page" aria-labelledby="information-page-title">
+              <div className="section-heading cart-page-heading">
+                <div>
+                  <p className="section-kicker">{info.contact.kicker}</p>
+                  <h1 id="information-page-title">{info.contact.title}</h1>
+                </div>
+              </div>
+              <p className="information-page-lead">{info.contact.lead}</p>
+              <p className="legal-draft-notice">{info.contact.notice}</p>
+              <article className="contact-details-card">
+                <h2>{info.contact.checklistTitle}</h2>
+                <ul>{info.contact.checklist.map((item) => <li key={item}>{item}</li>)}</ul>
+              </article>
             </section>
           </>
         )}
@@ -3889,8 +3948,7 @@ export default function Home({ initialPath = "/" }: HomeProps = {}) {
         </div>
       )}
 
-      <footer className="shop-footer" id="kontakt" aria-labelledby="contact-title">
-        <h2 id="contact-title">{headerNavigation[language].contact}</h2>
+      <footer className="shop-footer">
         <nav className="footer-links" aria-label={t.nav.assortment}>
           <Link
             href="/agb"
@@ -3920,7 +3978,9 @@ export default function Home({ initialPath = "/" }: HomeProps = {}) {
             {t.cookiesKicker}
           </Link>
           <Link href="/impressum" onClick={(event) => { event.preventDefault(); navigateTerms("impressum"); }}>{legalCopy[language].impressumTitle}</Link>
-          <span>{t.contactPending}</span>
+          <Link href="/kontakt" onClick={(event) => { event.preventDefault(); navigateInformation("contact"); }}>
+            {headerNavigation[language].contact}
+          </Link>
         </nav>
       </footer>
     </div>

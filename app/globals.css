@@ -155,28 +155,74 @@ button:disabled {
   color: var(--cranberry);
 }
 
-.about-section {
+.information-page {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 5px;
   margin: 0 auto 2rem;
   max-width: 1040px;
   padding: clamp(1.4rem, 4vw, 2.5rem);
-  scroll-margin-top: 6.5rem;
 }
 
-.about-section h2 {
+.information-page .section-heading {
+  margin-bottom: 1rem;
+}
+
+.information-page .section-heading h1 {
   color: var(--forest-deep);
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.8rem, 4vw, 2.6rem);
   margin: 0.25rem 0 0.75rem;
 }
 
-.about-section > p:last-child {
+.information-page-lead {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin: 0 0 1.5rem;
+  max-width: 70ch;
+}
+
+.information-cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.information-cards article,
+.contact-details-card {
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1.2rem;
+}
+
+.information-cards h2,
+.contact-details-card h2 {
+  color: var(--forest-deep);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  margin: 0 0 0.6rem;
+}
+
+.information-cards p {
   color: var(--muted);
   line-height: 1.7;
   margin: 0;
-  max-width: 70ch;
+}
+
+.contact-details-card ul {
+  display: grid;
+  gap: 0.55rem;
+  line-height: 1.6;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+@media (max-width: 900px) {
+  .information-cards {
+    grid-template-columns: 1fr;
+  }
 }
 
 .language-menu {
@@ -3178,13 +3224,6 @@ main {
   scroll-margin-top: 6.5rem;
 }
 
-.shop-footer h2 {
-  color: #fffefa;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.4rem;
-  margin: 0 0 0.85rem;
-  text-align: center;
-}
 
 .footer-links a {
   color: rgba(255, 255, 255, 0.78);

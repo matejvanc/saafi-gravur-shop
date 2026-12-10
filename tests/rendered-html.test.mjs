@@ -169,7 +169,7 @@ test("fallback routes serve product and cart paths for client routing", async ()
   assert.match(termsHtml, /<ul>[\s\S]*?<li>/);
   assert.match(termsHtml, /Zur Startseite/);
 
-  for (const [path, heading] of [["/datenschutz", "Datenschutzerklärung"], ["/cookies", "Cookies und ähnliche Technologien"], ["/impressum", "Impressum"]]) {
+  for (const [path, heading] of [["/datenschutz", "Datenschutzerklärung"], ["/cookies", "Cookies und ähnliche Technologien"], ["/impressum", "Impressum"], ["/o-saafi-gravur", "Über Saafi Gravur"], ["/kontakt", "Kontakt"]]) {
     const response = await render(path);
     assert.equal(response.status, 200, `${path} should render`);
     const html = await response.text();
@@ -190,6 +190,14 @@ test("fallback routes serve product and cart paths for client routing", async ()
       assert.match(html, /https:\/\/www\.cloudflare\.com\/privacypolicy\//);
       assert.match(html, /Stand: \[Datum der letzten Aktualisierung\]/);
     }
+    if (path === "/o-saafi-gravur") {
+      assert.match(html, /Geschenke mit Gravur/);
+      assert.match(html, /Deine Auswahl im Blick/);
+    }
+    if (path === "/kontakt") {
+      assert.match(html, /Die verifizierten Kontaktdaten des Verkäufers sind derzeit noch nicht hinterlegt/);
+      assert.match(html, /Erreichbare E-Mail-Adresse/);
+    }
   }
 
   const checkoutResponse = await render("/pokladna");
@@ -204,7 +212,9 @@ test("fallback routes serve product and cart paths for client routing", async ()
   const sitemapResponse = await fetch(`${testBaseUrl}/sitemap.xml`);
   assert.equal(sitemapResponse.status, 200);
   const sitemapText = await sitemapResponse.text();
-  assert.match(sitemapText, /saafi-gravur-shop\.vancmatej\.workers\.dev\/produkt\/anhaenger/);
+  assert.match(sitemapText, /saafi-gravur-shop\.customarts\.workers\.dev\/produkt\/anhaenger/);
+  assert.match(sitemapText, /saafi-gravur-shop\.customarts\.workers\.dev\/kontakt/);
+  assert.match(sitemapText, /saafi-gravur-shop\.customarts\.workers\.dev\/o-saafi-gravur/);
   assert.doesNotMatch(sitemapText, /\/(agb|datenschutz|cookies|impressum)/);
   assert.equal(robotsResponse.headers.get("x-content-type-options"), "nosniff");
 });
@@ -322,7 +332,7 @@ test("starter preview files and dependencies are removed", async () => {
   assert.match(page, /parseRoute/);
   assert.match(page, /return `CHF \$\{value\.toFixed\(2\)\}`;/);
   assert.doesNotMatch(page, /style: "currency"/);
-  assert.match(page, /type PageView = "home" \| "products" \| "product" \| "cart" \| "checkout" \| "terms";/);
+  assert.match(page, /type PageView = "home" \| "products" \| "product" \| "cart" \| "checkout" \| "terms" \| "about" \| "contact";/);
   assert.match(page, /type LegalPage = "agb" \| "datenschutz" \| "cookies" \| "impressum";/);
   assert.match(page, /function isValidCartItem/);
   assert.match(page, /function getCartItemUnitPrice\(item: CartItem\)[\s\S]*?return basePrice/);

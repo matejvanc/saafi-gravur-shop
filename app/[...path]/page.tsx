@@ -30,6 +30,8 @@ export async function generateMetadata({ params }: CatchAllProps): Promise<Metad
     "/datenschutz": "Datenschutzerklärung",
     "/cookies": "Cookies und ähnliche Technologien",
     "/impressum": "Impressum",
+    "/o-saafi-gravur": "Über Saafi Gravur",
+    "/kontakt": "Kontakt",
   };
   const title = titles[route];
   const description = title
