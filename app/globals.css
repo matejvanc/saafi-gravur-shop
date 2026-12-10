@@ -132,6 +132,53 @@ button:disabled {
   min-width: 0;
 }
 
+.primary-nav {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.65rem, 1.6vw, 1.4rem);
+  justify-content: center;
+}
+
+.primary-nav a {
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.55rem 0.15rem;
+  text-decoration: none;
+  transition: color 150ms ease;
+  white-space: nowrap;
+}
+
+.primary-nav a:hover,
+.primary-nav a:focus-visible {
+  color: var(--cranberry);
+}
+
+.about-section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  margin: 0 auto 2rem;
+  max-width: 1040px;
+  padding: clamp(1.4rem, 4vw, 2.5rem);
+  scroll-margin-top: 6.5rem;
+}
+
+.about-section h2 {
+  color: var(--forest-deep);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: 0.25rem 0 0.75rem;
+}
+
+.about-section > p:last-child {
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 0;
+  max-width: 70ch;
+}
+
 .language-menu {
   position: relative;
 }
@@ -1896,6 +1943,18 @@ a:focus-visible {
     width: auto;
   }
 
+  .primary-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: center;
+    padding-top: 0.15rem;
+    width: 100%;
+  }
+
+  .primary-nav a {
+    font-size: 0.83rem;
+  }
+
   .home-hero {
     min-height: 520px;
   }
@@ -3116,6 +3175,15 @@ main {
   border: 0;
   margin: 0;
   padding: 1.6rem 1rem;
+  scroll-margin-top: 6.5rem;
+}
+
+.shop-footer h2 {
+  color: #fffefa;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.4rem;
+  margin: 0 0 0.85rem;
+  text-align: center;
 }
 
 .footer-links a {
@@ -3287,6 +3355,15 @@ body:has(.photo-dialog[open]) {
 
   .header-actions {
     gap: 0.4rem;
+  }
+
+  .primary-nav {
+    column-gap: 0.9rem;
+    row-gap: 0.1rem;
+  }
+
+  .primary-nav a {
+    padding-block: 0.35rem;
   }
 
   .header-cart {

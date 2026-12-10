@@ -32,6 +32,14 @@ const languages: Array<{ code: LanguageCode; label: string; name: string }> = [
   { code: "it", label: "IT", name: "Italiano" },
 ];
 
+const headerNavigation = {
+  de: { label: "Hauptnavigation", home: "Startseite", products: "Produkte", about: "Über Saafi Gravur", contact: "Kontakt" },
+  en: { label: "Main navigation", home: "Home", products: "Products", about: "About Saafi Gravur", contact: "Contact" },
+  cs: { label: "Hlavní navigace", home: "Domů", products: "Produkty", about: "O Saafi Gravur", contact: "Kontakt" },
+  fr: { label: "Navigation principale", home: "Accueil", products: "Produits", about: "À propos de Saafi Gravur", contact: "Contact" },
+  it: { label: "Navigazione principale", home: "Home", products: "Prodotti", about: "Chi è Saafi Gravur", contact: "Contatti" },
+} satisfies Record<LanguageCode, { label: string; home: string; products: string; about: string; contact: string }>;
+
 const ui = {
   de: {
     pageTitle: `${BRAND_NAME} | Personalisierte Geschenke`,
@@ -752,6 +760,14 @@ const homeCopy = {
     galleryLabel: "Anteprima prodotti",
   },
 };
+
+const brandStoryCopy = {
+  de: { title: "Über Saafi Gravur", body: "Saafi Gravur gestaltet personalisierte Geschenke mit individueller Gravur. Wähle ein Produkt, ergänze deinen Wunschtext und passe die Ausführung an – für festliche Anlässe und persönliche Momente im Alltag." },
+  en: { title: "About Saafi Gravur", body: "Saafi Gravur creates personalised gifts with individual engraving. Choose a product, add your message and select a finish for festive occasions and thoughtful everyday moments." },
+  cs: { title: "O Saafi Gravur", body: "Saafi Gravur připravuje personalizované dárky s vlastním gravírováním. Vyber si produkt, doplň text a zvol provedení – pro sváteční příležitosti i osobní radost v každodenním životě." },
+  fr: { title: "À propos de Saafi Gravur", body: "Saafi Gravur crée des cadeaux personnalisés avec une gravure individuelle. Choisissez un produit, ajoutez votre texte et sélectionnez la finition pour les fêtes et les attentions du quotidien." },
+  it: { title: "Chi è Saafi Gravur", body: "Saafi Gravur realizza regali personalizzati con incisioni individuali. Scegli un prodotto, aggiungi il tuo testo e seleziona la finitura per le feste e per i momenti speciali di ogni giorno." },
+} satisfies Record<LanguageCode, { title: string; body: string }>;
 
 const flowCopy = {
   de: {
@@ -2675,6 +2691,44 @@ export default function Home({ initialPath = "/" }: HomeProps = {}) {
             <small>{t.brandSubtitle}</small>
           </span>
         </Link>
+        <nav className="primary-nav" aria-label={headerNavigation[language].label}>
+          <Link
+            href="/"
+            onClick={(event) => {
+              event.preventDefault();
+              navigateHome();
+            }}
+          >
+            {headerNavigation[language].home}
+          </Link>
+          <Link
+            href="/produkty"
+            onClick={(event) => {
+              event.preventDefault();
+              navigateProducts();
+            }}
+          >
+            {headerNavigation[language].products}
+          </Link>
+          <Link
+            href="/#about"
+            onClick={(event) => {
+              event.preventDefault();
+              navigateHome("about");
+            }}
+          >
+            {headerNavigation[language].about}
+          </Link>
+          <Link
+            href="/#kontakt"
+            onClick={(event) => {
+              event.preventDefault();
+              navigateHome("kontakt");
+            }}
+          >
+            {headerNavigation[language].contact}
+          </Link>
+        </nav>
         <div className="header-actions">
           <button
             className="account-shortcut"
@@ -2899,6 +2953,11 @@ export default function Home({ initialPath = "/" }: HomeProps = {}) {
                   </button>
                 );
               })}
+            </section>
+            <section className="about-section" id="about" aria-labelledby="about-title">
+              <p className="section-kicker">Saafi Gravur</p>
+              <h2 id="about-title">{brandStoryCopy[language].title}</h2>
+              <p>{brandStoryCopy[language].body}</p>
             </section>
           </>
         )}
@@ -3830,7 +3889,8 @@ export default function Home({ initialPath = "/" }: HomeProps = {}) {
         </div>
       )}
 
-      <footer className="shop-footer" id="kontakt">
+      <footer className="shop-footer" id="kontakt" aria-labelledby="contact-title">
+        <h2 id="contact-title">{headerNavigation[language].contact}</h2>
         <nav className="footer-links" aria-label={t.nav.assortment}>
           <Link
             href="/agb"
